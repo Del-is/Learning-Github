@@ -84,6 +84,7 @@
             padding: 15px;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             border-radius: 12px;
+            border: 2px solid #667eea;
         }
 
         .mode-selector label {
@@ -107,6 +108,18 @@
             width: 18px;
             height: 18px;
             accent-color: #667eea;
+        }
+
+        .mode-indicator {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #f093fb;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(240, 147, 251, 0.1);
+            border-radius: 8px;
+            border: 2px solid #f093fb;
         }
 
         .display-container {
@@ -291,13 +304,17 @@
         
         <div class="mode-selector">
             <label>
-                <input type="radio" name="mode" value="deg" checked> 
+                <input type="radio" name="mode" value="deg" checked onchange="changeMode()"> 
                 <span>Degrees (°)</span>
             </label>
             <label>
-                <input type="radio" name="mode" value="rad"> 
+                <input type="radio" name="mode" value="rad" onchange="changeMode()"> 
                 <span>Radians (rad)</span>
             </label>
+        </div>
+
+        <div class="mode-indicator">
+            Mode: <span id="modeDisplay">DEGREES (°)</span>
         </div>
 
         <div class="display-container">
@@ -376,13 +393,18 @@
         let memory = 0;
         let angleMode = 'deg'; // 'deg' or 'rad'
 
-        // Mode selector
-        document.querySelectorAll('input[name="mode"]').forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                angleMode = e.target.value;
-                console.log('Angle mode changed to:', angleMode);
-            });
-        });
+        // Change mode function
+        function changeMode() {
+            const selected = document.querySelector('input[name="mode"]:checked').value;
+            angleMode = selected;
+            const modeDisplay = document.getElementById('modeDisplay');
+            if (angleMode === 'deg') {
+                modeDisplay.textContent = 'DEGREES (°)';
+            } else {
+                modeDisplay.textContent = 'RADIANS (rad)';
+            }
+            console.log('Mode changed to:', angleMode);
+        }
 
         function toRadians(degrees) {
             return degrees * Math.PI / 180;
@@ -443,47 +465,72 @@
             let result;
             const num = parseFloat(currentNumber);
 
-            switch(func) {
-                case 'sin':
-                    result = angleMode === 'deg' ? Math.sin(toRadians(num)) : Math.sin(num);
-                    break;
-                case 'cos':
-                    result = angleMode === 'deg' ? Math.cos(toRadians(num)) : Math.cos(num);
-                    break;
-                case 'tan':
-                    result = angleMode === 'deg' ? Math.tan(toRadians(num)) : Math.tan(num);
-                    break;
-                case 'asin':
-                    result = angleMode === 'deg' ? toDegrees(Math.asin(num)) : Math.asin(num);
-                    break;
-                case 'acos':
-                    result = angleMode === 'deg' ? toDegrees(Math.acos(num)) : Math.acos(num);
-                    break;
-                case 'atan':
-                    result = angleMode === 'deg' ? toDegrees(Math.atan(num)) : Math.atan(num);
-                    break;
-                case 'log':
-                    result = Math.log10(num);
-                    break;
-                case 'ln':
-                    result = Math.log(num);
-                    break;
-                case 'sqrt':
-                    result = Math.sqrt(num);
-                    break;
-                case 'factorial':
-                    result = factorial(Math.round(num));
-                    break;
-                case 'pow':
-                    operation = 'pow';
-                    previousNumber = currentNumber;
-                    currentNumber = '';
-                    display.value = '';
-                    return;
-            }
+            try {
+                switch(func) {
+                    case 'sin':
+                        if (angleMode === 'deg') {
+                            result = Math.sin(toRadians(num));
+                        } else {
+                            result = Math.sin(num);
+                        }
+                        break;
+                    case 'cos':
+                        if (angleMode === 'deg') {
+                            result = Math.cos(toRadians(num));
+                        } else {
+                            result = Math.cos(num);
+                        }
+                        break;
+                    case 'tan':
+                        if (angleMode === 'deg') {
+                            result = Math.tan(toRadians(num));
+                        } else {
+                            result = Math.tan(num);
+                        }
+                        break;
+                    case 'asin':
+                        result = Math.asin(num);
+                        if (angleMode === 'deg') {
+                            result = toDegrees(result);
+                        }
+                        break;
+                    case 'acos':
+                        result = Math.acos(num);
+                        if (angleMode === 'deg') {
+                            result = toDegrees(result);
+                        }
+                        break;
+                    case 'atan':
+                        result = Math.atan(num);
+                        if (angleMode === 'deg') {
+                            result = toDegrees(result);
+                        }
+                        break;
+                    case 'log':
+                        result = Math.log10(num);
+                        break;
+                    case 'ln':
+                        result = Math.log(num);
+                        break;
+                    case 'sqrt':
+                        result = Math.sqrt(num);
+                        break;
+                    case 'factorial':
+                        result = factorial(Math.round(num));
+                        break;
+                    case 'pow':
+                        operation = 'pow';
+                        previousNumber = currentNumber;
+                        currentNumber = '';
+                        display.value = '';
+                        return;
+                }
 
-            currentNumber = result.toFixed(6).replace(/\.?0+$/, '');
-            display.value = currentNumber;
+                currentNumber = result.toFixed(6).replace(/\.?0+$/, '');
+                display.value = currentNumber;
+            } catch(e) {
+                display.value = 'Error';
+            }
         }
 
         function factorial(n) {
@@ -515,37 +562,41 @@
             const prev = parseFloat(previousNumber);
             const current = parseFloat(currentNumber);
             
-            switch(operation) {
-                case '+':
-                    result = prev + current;
-                    break;
-                case '-':
-                    result = prev - current;
-                    break;
-                case '*':
-                    result = prev * current;
-                    break;
-                case '/':
-                    if (current === 0) {
-                        display.value = 'Error: Cannot divide by 0';
-                        currentNumber = '';
-                        previousNumber = '';
-                        operation = null;
+            try {
+                switch(operation) {
+                    case '+':
+                        result = prev + current;
+                        break;
+                    case '-':
+                        result = prev - current;
+                        break;
+                    case '*':
+                        result = prev * current;
+                        break;
+                    case '/':
+                        if (current === 0) {
+                            display.value = 'Error: Cannot divide by 0';
+                            currentNumber = '';
+                            previousNumber = '';
+                            operation = null;
+                            return;
+                        }
+                        result = prev / current;
+                        break;
+                    case 'pow':
+                        result = Math.pow(prev, current);
+                        break;
+                    default:
                         return;
-                    }
-                    result = prev / current;
-                    break;
-                case 'pow':
-                    result = Math.pow(prev, current);
-                    break;
-                default:
-                    return;
+                }
+                
+                display.value = result.toFixed(6).replace(/\.?0+$/, '');
+                currentNumber = result.toString();
+                previousNumber = '';
+                operation = null;
+            } catch(e) {
+                display.value = 'Error';
             }
-            
-            display.value = result.toFixed(6).replace(/\.?0+$/, '');
-            currentNumber = result.toString();
-            previousNumber = '';
-            operation = null;
         }
 
         function clearDisplay() {
@@ -584,7 +635,7 @@
             updateMemoryDisplay();
         }
 
-        // Initialize memory display
+        // Initialize
         updateMemoryDisplay();
     </script>
 </body>
