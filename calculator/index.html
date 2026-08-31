@@ -3,15 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Advanced Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .calculator {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 320px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .display {
+            margin-bottom: 25px;
+        }
+
+        #display {
+            width: 100%;
+            padding: 20px;
+            font-size: 32px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: right;
+            background: #f9f9f9;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #f0f0f0;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        button.operator {
+            background: #667eea;
+            color: white;
+        }
+
+        button.operator:hover {
+            background: #5568d3;
+        }
+
+        button.equals {
+            background: #48bb78;
+            color: white;
+            grid-column: span 2;
+        }
+
+        button.equals:hover {
+            background: #38a169;
+        }
+
+        .clear {
+            width: 100%;
+            padding: 15px;
+            background: #f56565;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .clear:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
     <div class="calculator">
-        <h1>🧮 My Calculator</h1>
+        <h1>🧮 Calculator</h1>
         
         <div class="display">
-            <input type="text" id="display" placeholder="0" readonly>
+            <input type="text" id="display" placeholder="0">
         </div>
         
         <div class="buttons">
@@ -36,9 +149,75 @@
             <button onclick="setOperation('+')" class="operator">+</button>
         </div>
         
-        <button onclick="clearDisplay()" class="clear">Clear</button>
+        <button onclick="clearDisplay()" class="clear">Clear All</button>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        let display = document.getElementById('display');
+        let currentNumber = '';
+        let previousNumber = '';
+        let operation = null;
+
+        function appendNumber(num) {
+            currentNumber += num;
+            display.value = currentNumber;
+        }
+
+        function setOperation(op) {
+            if (currentNumber === '') return;
+            
+            if (previousNumber !== '') {
+                calculate();
+            }
+            
+            operation = op;
+            previousNumber = currentNumber;
+            currentNumber = '';
+        }
+
+        function calculate() {
+            if (previousNumber === '' || currentNumber === '' || operation === null) return;
+            
+            let result;
+            const prev = parseFloat(previousNumber);
+            const current = parseFloat(currentNumber);
+            
+            switch(operation) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        display.value = 'Error: Cannot divide by 0';
+                        currentNumber = '';
+                        previousNumber = '';
+                        operation = null;
+                        return;
+                    }
+                    result = prev / current;
+                    break;
+                default:
+                    return;
+            }
+            
+            display.value = result;
+            currentNumber = result;
+            previousNumber = '';
+            operation = null;
+        }
+
+        function clearDisplay() {
+            currentNumber = '';
+            previousNumber = '';
+            operation = null;
+            display.value = '';
+        }
+    </script>
 </body>
 </html>
