@@ -16,169 +16,270 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             padding: 20px;
+            animation: gradientShift 8s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #764ba2 0%, #f093fb 50%, #667eea 100%);
+            }
+            100% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            }
         }
 
         .calculator {
-            background: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         h1 {
             text-align: center;
             margin-bottom: 10px;
-            color: #333;
-            font-size: 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .mode-selector {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
         }
 
         .mode-selector label {
-            margin-right: 20px;
-            font-weight: bold;
-            color: #666;
+            margin: 0 15px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .mode-selector label:hover {
+            background: rgba(102, 126, 234, 0.2);
         }
 
         .mode-selector input[type="radio"] {
-            margin-right: 5px;
+            margin-right: 8px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
         }
 
-        .display {
-            margin-bottom: 20px;
-        }
-
-        #display {
-            width: 100%;
-            padding: 20px;
-            font-size: 28px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            text-align: right;
-            background: #f9f9f9;
-            font-weight: bold;
-            color: #333;
-            min-height: 50px;
-            word-wrap: break-word;
-            word-break: break-all;
+        .display-container {
+            margin-bottom: 25px;
         }
 
         .memory-display {
             text-align: right;
-            font-size: 12px;
-            color: #999;
-            margin-bottom: 10px;
+            font-size: 13px;
+            color: #f093fb;
+            margin-bottom: 8px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        #display {
+            width: 100%;
+            padding: 25px;
+            font-size: 32px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: right;
+            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+            font-weight: bold;
+            color: #333;
+            min-height: 60px;
+            word-wrap: break-word;
+            word-break: break-all;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #display:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
         .buttons-container {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-bottom: 15px;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
         button {
-            padding: 12px;
+            padding: 14px;
             font-size: 14px;
-            font-weight: bold;
+            font-weight: 600;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            background: #f0f0f0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             color: #333;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         button:hover {
-            background: #e0e0e0;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #e0e0e0 0%, #b0b0b0 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
         }
 
         button:active {
-            transform: translateY(0);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
         }
 
         button.operator {
-            background: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            font-weight: 700;
         }
 
         button.operator:hover {
-            background: #5568d3;
+            background: linear-gradient(135deg, #5568d3 0%, #6a3d92 100%);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         }
 
         button.function {
-            background: #48bb78;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
             color: white;
             font-size: 12px;
+            font-weight: 700;
         }
 
         button.function:hover {
-            background: #38a169;
+            background: linear-gradient(135deg, #38a169 0%, #2f8659 100%);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
         }
 
         button.equals {
-            background: #f56565;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
             grid-column: span 2;
-            padding: 15px;
+            padding: 16px;
             font-size: 16px;
+            font-weight: 700;
         }
 
         button.equals:hover {
-            background: #e53e3e;
+            background: linear-gradient(135deg, #e080e8 0%, #e44563 100%);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
         }
 
         .clear-btn {
             width: 100%;
-            padding: 15px;
-            background: #ed8936;
+            padding: 16px;
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
             color: white;
             font-size: 16px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            font-weight: bold;
-            margin-bottom: 10px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(237, 137, 54, 0.3);
         }
 
         .clear-btn:hover {
-            background: #dd6b20;
+            background: linear-gradient(135deg, #dd6b20 0%, #c05621 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(237, 137, 54, 0.4);
         }
 
         .memory-buttons {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 10px;
         }
 
         .memory-buttons button {
             font-size: 12px;
-            padding: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            font-weight: 700;
+        }
+
+        .memory-buttons button:hover {
+            background: linear-gradient(135deg, #ffca7a 0%, #0d2d5f 100%);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
         }
 
         @media (max-width: 600px) {
             .calculator {
-                padding: 15px;
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 26px;
             }
 
             .buttons-container {
                 grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+
+            button {
+                padding: 12px;
+                font-size: 13px;
             }
 
             button.equals {
                 grid-column: span 1;
+            }
+
+            #display {
+                font-size: 26px;
+                padding: 18px;
             }
         }
     </style>
@@ -186,47 +287,49 @@
 <body>
     <div class="calculator">
         <h1>🧮 Scientific Calculator</h1>
+        <div class="subtitle">Advanced Math Functions</div>
         
         <div class="mode-selector">
             <label>
-                <input type="radio" name="mode" value="deg" checked> Degrees
+                <input type="radio" name="mode" value="deg" checked> 
+                <span>Degrees (°)</span>
             </label>
             <label>
-                <input type="radio" name="mode" value="rad"> Radians
+                <input type="radio" name="mode" value="rad"> 
+                <span>Radians (rad)</span>
             </label>
         </div>
 
-        <div class="memory-display">
-            <span id="memoryIndicator"></span>
-        </div>
-
-        <div class="display">
+        <div class="display-container">
+            <div class="memory-display">
+                <span id="memoryIndicator"></span>
+            </div>
             <input type="text" id="display" placeholder="0">
         </div>
 
-        <button onclick="clearDisplay()" class="clear-btn">Clear</button>
+        <button onclick="clearDisplay()" class="clear-btn">Clear All</button>
 
         <div class="buttons-container">
             <!-- Row 1: Trigonometry -->
             <button onclick="appendFunction('sin')" class="function">sin</button>
             <button onclick="appendFunction('cos')" class="function">cos</button>
             <button onclick="appendFunction('tan')" class="function">tan</button>
+            <button onclick="appendFunction('asin')" class="function">asin</button>
+            <button onclick="appendFunction('acos')" class="function">acos</button>
+
+            <!-- Row 2: More functions -->
+            <button onclick="appendFunction('atan')" class="function">atan</button>
             <button onclick="appendFunction('log')" class="function">log</button>
             <button onclick="appendFunction('ln')" class="function">ln</button>
-
-            <!-- Row 2: Powers and functions -->
             <button onclick="appendFunction('sqrt')" class="function">√</button>
             <button onclick="appendFunction('pow')" class="function">x^y</button>
-            <button onclick="appendFunction('factorial')" class="function">n!</button>
-            <button onclick="appendPi()" class="function">π</button>
-            <button onclick="appendE()" class="function">e</button>
 
             <!-- Row 3: Numbers 7-9, operations -->
             <button onclick="appendNumber('7')">7</button>
             <button onclick="appendNumber('8')">8</button>
             <button onclick="appendNumber('9')">9</button>
             <button onclick="setOperation('/')" class="operator">÷</button>
-            <button onclick="toggleSign()" class="operator">+/-</button>
+            <button onclick="appendFunction('factorial')" class="function">n!</button>
 
             <!-- Row 4: Numbers 4-6, operations -->
             <button onclick="appendNumber('4')">4</button>
@@ -249,12 +352,19 @@
             <button onclick="calculate()" class="equals">=</button>
         </div>
 
+        <!-- Constants Row -->
+        <div class="buttons-container" style="margin-bottom: 15px;">
+            <button onclick="appendPi()" class="function" style="grid-column: span 2;">π = 3.14159</button>
+            <button onclick="appendE()" class="function" style="grid-column: span 2;">e = 2.71828</button>
+            <button onclick="toggleSign()" class="operator">+/-</button>
+        </div>
+
         <!-- Memory Functions -->
         <div class="memory-buttons">
-            <button onclick="memoryAdd()" class="function">M+</button>
-            <button onclick="memorySubtract()" class="function">M−</button>
-            <button onclick="memoryRecall()" class="function">MR</button>
-            <button onclick="memoryClear()" class="function">MC</button>
+            <button onclick="memoryAdd()">M+</button>
+            <button onclick="memorySubtract()">M−</button>
+            <button onclick="memoryRecall()">MR</button>
+            <button onclick="memoryClear()">MC</button>
         </div>
     </div>
 
@@ -270,13 +380,22 @@
         document.querySelectorAll('input[name="mode"]').forEach(radio => {
             radio.addEventListener('change', (e) => {
                 angleMode = e.target.value;
+                console.log('Angle mode changed to:', angleMode);
             });
         });
+
+        function toRadians(degrees) {
+            return degrees * Math.PI / 180;
+        }
+
+        function toDegrees(radians) {
+            return radians * 180 / Math.PI;
+        }
 
         function updateMemoryDisplay() {
             const indicator = document.getElementById('memoryIndicator');
             if (memory !== 0) {
-                indicator.textContent = `M: ${memory.toFixed(2)}`;
+                indicator.textContent = `Memory: ${memory.toFixed(4)}`;
             } else {
                 indicator.textContent = '';
             }
@@ -288,12 +407,12 @@
         }
 
         function appendPi() {
-            currentNumber = Math.PI.toString();
+            currentNumber = Math.PI.toFixed(5);
             display.value = currentNumber;
         }
 
         function appendE() {
-            currentNumber = Math.E.toString();
+            currentNumber = Math.E.toFixed(5);
             display.value = currentNumber;
         }
 
@@ -326,13 +445,22 @@
 
             switch(func) {
                 case 'sin':
-                    result = angleMode === 'deg' ? Math.sin(num * Math.PI / 180) : Math.sin(num);
+                    result = angleMode === 'deg' ? Math.sin(toRadians(num)) : Math.sin(num);
                     break;
                 case 'cos':
-                    result = angleMode === 'deg' ? Math.cos(num * Math.PI / 180) : Math.cos(num);
+                    result = angleMode === 'deg' ? Math.cos(toRadians(num)) : Math.cos(num);
                     break;
                 case 'tan':
-                    result = angleMode === 'deg' ? Math.tan(num * Math.PI / 180) : Math.tan(num);
+                    result = angleMode === 'deg' ? Math.tan(toRadians(num)) : Math.tan(num);
+                    break;
+                case 'asin':
+                    result = angleMode === 'deg' ? toDegrees(Math.asin(num)) : Math.asin(num);
+                    break;
+                case 'acos':
+                    result = angleMode === 'deg' ? toDegrees(Math.acos(num)) : Math.acos(num);
+                    break;
+                case 'atan':
+                    result = angleMode === 'deg' ? toDegrees(Math.atan(num)) : Math.atan(num);
                     break;
                 case 'log':
                     result = Math.log10(num);
@@ -354,7 +482,7 @@
                     return;
             }
 
-            currentNumber = result.toString();
+            currentNumber = result.toFixed(6).replace(/\.?0+$/, '');
             display.value = currentNumber;
         }
 
@@ -414,7 +542,7 @@
                     return;
             }
             
-            display.value = result;
+            display.value = result.toFixed(6).replace(/\.?0+$/, '');
             currentNumber = result.toString();
             previousNumber = '';
             operation = null;
